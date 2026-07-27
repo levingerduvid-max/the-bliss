@@ -17,7 +17,7 @@ function eventFieldsFromForm(formData: FormData) {
     title: String(formData.get("title") ?? "").trim(),
     category: String(formData.get("category") ?? ""),
     description: String(formData.get("description") ?? ""),
-    event_date: String(formData.get("event_date") ?? ""),
+    event_date: String(formData.get("event_date") ?? "").trim() || null,
     event_time: String(formData.get("event_time") ?? ""),
     location: String(formData.get("location") ?? ""),
     price: String(formData.get("price") ?? "").trim() || null,

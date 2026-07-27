@@ -51,16 +51,14 @@ export function EventForm({
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
         <TextField
-          label="Date"
+          label="Date (leave blank for Coming Soon)"
           name="event_date"
           type="date"
-          required
-          defaultValue={event?.event_date}
+          defaultValue={event?.event_date ?? ""}
         />
         <TextField
           label="Time"
           name="event_time"
-          required
           defaultValue={event?.event_time}
           placeholder="9:00 PM – 1:00 AM"
         />

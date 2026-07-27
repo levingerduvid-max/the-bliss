@@ -66,11 +66,10 @@ export function CompetitionForm({
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
         <TextField
-          label="Date"
+          label="Date (leave blank for Coming Soon)"
           name="competition_date"
           type="date"
-          required
-          defaultValue={competition?.competition_date}
+          defaultValue={competition?.competition_date ?? ""}
         />
         <TextField label="Location" name="location" required defaultValue={competition?.location} />
         <TextField

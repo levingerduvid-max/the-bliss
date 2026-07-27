@@ -14,7 +14,7 @@ export type EventRow = {
   title: string;
   category: string;
   description: string;
-  event_date: string;
+  event_date: string | null;
   event_time: string;
   location: string;
   price: string | null;
@@ -50,7 +50,7 @@ export type CompetitionRow = {
   title: string;
   status: CompetitionStatus;
   category: string;
-  competition_date: string;
+  competition_date: string | null;
   location: string;
   prize: string | null;
   description: string;

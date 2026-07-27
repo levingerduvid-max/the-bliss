@@ -6,7 +6,7 @@ export type EventItem = {
   title: string;
   category: Category;
   description: string;
-  date: string;
+  date: string | null;
   time: string;
   location: string;
   price: string | null;
@@ -164,5 +164,5 @@ export function getFeaturedEvents() {
 }
 
 export function getUpcomingEvents() {
-  return [...events].sort((a, b) => (a.date > b.date ? 1 : -1));
+  return [...events].sort((a, b) => ((a.date ?? "") > (b.date ?? "") ? 1 : -1));
 }

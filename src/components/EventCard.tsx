@@ -39,7 +39,13 @@ export function EventCard({ event }: { event: EventItem }) {
         <div className="mt-auto space-y-2 pt-3 text-sm text-white/70">
           <div className="flex items-center gap-2">
             <CalendarDays size={15} className="text-blue" />
-            {formatDate(event.date)} &middot; {event.time}
+            {event.date ? (
+              <>
+                {formatDate(event.date)} &middot; {event.time}
+              </>
+            ) : (
+              <span className="font-semibold text-purple">Coming Soon</span>
+            )}
           </div>
           <div className="flex items-center gap-2">
             <MapPin size={15} className="text-blue" />

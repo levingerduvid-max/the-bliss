@@ -10,7 +10,7 @@ function competitionFieldsFromForm(formData: FormData) {
     title: String(formData.get("title") ?? "").trim(),
     status: String(formData.get("status") ?? "upcoming"),
     category: String(formData.get("category") ?? ""),
-    competition_date: String(formData.get("competition_date") ?? ""),
+    competition_date: String(formData.get("competition_date") ?? "").trim() || null,
     location: String(formData.get("location") ?? ""),
     prize: String(formData.get("prize") ?? "").trim() || null,
     description: String(formData.get("description") ?? ""),

@@ -4,7 +4,7 @@ export type Competition = {
   title: string;
   status: "upcoming" | "open" | "past";
   category: string;
-  date: string;
+  date: string | null;
   location: string;
   prize: string | null;
   description: string;

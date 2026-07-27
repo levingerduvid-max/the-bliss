@@ -52,7 +52,7 @@ export default async function EventDetailPage({
     .limit(3);
   const related = ((relatedRows as EventRow[] | null) ?? []).map(mapEvent);
 
-  const isPast = new Date(`${event.date}T00:00:00`) < new Date();
+  const isPast = event.date ? new Date(`${event.date}T00:00:00`) < new Date() : false;
   const hasExternalRegistration = Boolean(event.registrationUrl);
 
   return (
