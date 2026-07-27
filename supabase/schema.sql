@@ -125,6 +125,8 @@ create table public.event_registrations (
   phone text,
   party_size integer not null default 1,
   notes text,
+  paid boolean not null default false,
+  paid_at timestamptz,
   created_at timestamptz not null default now()
 );
 

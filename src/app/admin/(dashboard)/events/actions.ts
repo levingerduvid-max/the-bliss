@@ -75,3 +75,16 @@ export async function deleteEventRegistration(eventId: string, registrationId: s
   revalidatePath(`/admin/events/${eventId}/registrations`);
   revalidatePath("/admin");
 }
+
+export async function setEventRegistrationPaid(
+  eventId: string,
+  registrationId: string,
+  paid: boolean
+) {
+  const supabase = await createClient();
+  await supabase
+    .from("event_registrations")
+    .update({ paid, paid_at: paid ? new Date().toISOString() : null })
+    .eq("id", registrationId);
+  revalidatePath(`/admin/events/${eventId}/registrations`);
+}

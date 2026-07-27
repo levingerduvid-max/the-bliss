@@ -13,17 +13,27 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const supabase = await createClient();
 
   const [{ data: event }, { data: registrations }] = await Promise.all([
-    supabase.from("events").select("title, slug").eq("id", id).single(),
+    supabase.from("events").select("title, slug, price").eq("id", id).single(),
     supabase
       .from("event_registrations")
-      .select("name, email, phone, party_size, notes, created_at")
+      .select("name, email, phone, party_size, notes, paid, paid_at, created_at")
       .eq("event_id", id)
       .order("created_at", { ascending: false }),
   ]);
 
+  const isPaidEvent = Boolean(event?.price);
+  const header = ["Name", "Email", "Phone", "Party Size", "Notes"];
+  if (isPaidEvent) header.push("Paid", "Paid At");
+  header.push("Signed Up At");
+
   const csv = toCsv(
-    ["Name", "Email", "Phone", "Party Size", "Notes", "Signed Up At"],
-    (registrations ?? []).map((r) => [r.name, r.email, r.phone, r.party_size, r.notes, r.created_at])
+    header,
+    (registrations ?? []).map((r) => {
+      const row: unknown[] = [r.name, r.email, r.phone, r.party_size, r.notes];
+      if (isPaidEvent) row.push(r.paid ? "Yes" : "No", r.paid_at ?? "");
+      row.push(r.created_at);
+      return row;
+    })
   );
 
   const filename = event?.slug ? `${event.slug}-signups.csv` : "event-signups.csv";

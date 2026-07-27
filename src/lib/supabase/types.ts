@@ -37,6 +37,8 @@ export type EventRegistration = {
   phone: string | null;
   party_size: number;
   notes: string | null;
+  paid: boolean;
+  paid_at: string | null;
   created_at: string;
 };
 
