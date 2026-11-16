@@ -14,6 +14,7 @@ import type { Service } from "@/data/services";
 import type { Testimonial } from "@/data/testimonials";
 import type { Category } from "@/data/categories";
 import { getIcon } from "@/lib/icon-registry";
+import { extractYouTubeId } from "@/lib/youtube";
 
 export const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1200&q=80";
@@ -65,6 +66,7 @@ export function mapEpisode(row: PodcastEpisodeRow): Episode {
     duration: row.duration ?? "",
     thumbnail: row.thumbnail_url ?? FALLBACK_IMAGE,
     videoUrl: row.video_url ?? undefined,
+    videoId: extractYouTubeId(row.video_url) ?? undefined,
   };
 }
 

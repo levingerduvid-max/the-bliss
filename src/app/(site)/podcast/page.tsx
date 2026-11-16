@@ -4,10 +4,9 @@ import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
 import { Button } from "@/components/Button";
-import { PodcastCard } from "@/components/PodcastCard";
-import { createClient } from "@/lib/supabase/server";
-import { mapEpisode } from "@/lib/mappers";
-import type { PodcastEpisodeRow } from "@/lib/supabase/types";
+import { PodcastLibrary } from "@/components/PodcastLibrary";
+import { getAllEpisodes } from "@/lib/podcast";
+import { YOUTUBE_CHANNEL_URL } from "@/lib/youtube";
 
 export const metadata: Metadata = {
   title: "The Bliss Podcast",
@@ -17,14 +16,13 @@ export const metadata: Metadata = {
 
 export const revalidate = 0;
 
-export default async function PodcastPage() {
-  const supabase = await createClient();
-  const { data: rows } = await supabase
-    .from("podcast_episodes")
-    .select("*")
-    .order("number", { ascending: false });
-
-  const episodes = ((rows as PodcastEpisodeRow[] | null) ?? []).map(mapEpisode);
+export default async function PodcastPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ play?: string }>;
+}) {
+  const { play } = await searchParams;
+  const episodes = await getAllEpisodes();
 
   return (
     <>
@@ -34,36 +32,28 @@ export default async function PodcastPage() {
         description="Athletes, artists, musicians, and mentors talk creativity, competition, and mental health — recorded right here in Echo Studio."
       >
         <div className="mt-8 flex flex-wrap gap-4">
-          <Button href="#episodes">Browse Episodes</Button>
-          <Button href="https://youtube.com" variant="outline">
-            <Youtube size={18} /> Watch on YouTube
+          <Button href="#player">Watch Latest Episode</Button>
+          <Button href={YOUTUBE_CHANNEL_URL} variant="outline">
+            <Youtube size={18} /> Subscribe on YouTube
           </Button>
         </div>
       </PageHero>
 
-      <Section id="episodes" eyebrow="Episode Library" title="All Episodes">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {episodes.map((ep, i) => (
-            <Reveal key={ep.slug} delay={i * 0.08}>
-              <PodcastCard episode={ep} />
-            </Reveal>
-          ))}
-          {episodes.length === 0 && (
-            <p className="col-span-full text-center text-white/40">
-              No episodes published yet.
-            </p>
-          )}
-        </div>
+      <Section>
+        <PodcastLibrary episodes={episodes} initialSlug={play} channelUrl={YOUTUBE_CHANNEL_URL} />
       </Section>
 
       <Section className="bg-charcoal">
         <Reveal className="grain-card mx-auto max-w-2xl rounded-2xl border border-line p-10 text-center">
           <Youtube className="mx-auto text-orange" size={32} />
-          <h2 className="font-display mt-4 text-2xl text-white">Coming Soon: Auto-Sync</h2>
+          <h2 className="font-display mt-4 text-2xl text-white">Never Miss an Episode</h2>
           <p className="mt-3 text-white/60">
-            We&apos;re connecting The Bliss Podcast directly to our official YouTube channel — every
-            new episode will appear here automatically, no manual uploads required.
+            New episodes show up here automatically as soon as they&apos;re posted to our YouTube
+            channel. Subscribe there to get notified.
           </p>
+          <div className="mt-6 flex justify-center">
+            <Button href={YOUTUBE_CHANNEL_URL}>Subscribe on YouTube</Button>
+          </div>
         </Reveal>
       </Section>
     </>

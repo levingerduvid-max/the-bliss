@@ -10,12 +10,12 @@ import { TestimonialCard } from "@/components/TestimonialCard";
 import { StatCounter } from "@/components/StatCounter";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { createClient } from "@/lib/supabase/server";
-import { mapEvent, mapService, mapEpisode, mapGalleryItem, mapTestimonial } from "@/lib/mappers";
+import { mapEvent, mapService, mapGalleryItem, mapTestimonial } from "@/lib/mappers";
+import { getAllEpisodes } from "@/lib/podcast";
 import { communityStats } from "@/data/stats";
 import type {
   EventRow,
   ServiceRow,
-  PodcastEpisodeRow,
   GalleryItemRow,
   TestimonialRow,
 } from "@/lib/supabase/types";
@@ -28,7 +28,7 @@ export default async function HomePage() {
   const [
     { data: featuredEventRows },
     { data: serviceRows },
-    { data: episodeRows },
+    allEpisodes,
     { data: testimonialRows },
     { data: galleryRows },
   ] = await Promise.all([
@@ -38,14 +38,14 @@ export default async function HomePage() {
       .eq("featured", true)
       .order("event_date", { ascending: true }),
     supabase.from("services").select("*").order("display_order", { ascending: true }).limit(3),
-    supabase.from("podcast_episodes").select("*").order("number", { ascending: false }).limit(2),
+    getAllEpisodes(),
     supabase.from("testimonials").select("*").order("display_order", { ascending: true }),
     supabase.from("gallery_items").select("*").order("created_at", { ascending: false }).limit(6),
   ]);
 
   const featuredEvents = ((featuredEventRows as EventRow[] | null) ?? []).map(mapEvent);
   const featuredServices = ((serviceRows as ServiceRow[] | null) ?? []).map(mapService);
-  const recentEpisodes = ((episodeRows as PodcastEpisodeRow[] | null) ?? []).map(mapEpisode);
+  const recentEpisodes = allEpisodes.slice(0, 2);
   const testimonials = ((testimonialRows as TestimonialRow[] | null) ?? []).map(mapTestimonial);
   const previewGallery = ((galleryRows as GalleryItemRow[] | null) ?? []).map(mapGalleryItem);
 
@@ -116,7 +116,10 @@ export default async function HomePage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {recentEpisodes.map((ep, i) => (
             <Reveal key={ep.slug} delay={i * 0.1}>
-              <PodcastCard episode={ep} />
+              <PodcastCard
+                episode={ep}
+                href={ep.videoId ? `/podcast?play=${ep.slug}#player` : undefined}
+              />
             </Reveal>
           ))}
           {recentEpisodes.length === 0 && (

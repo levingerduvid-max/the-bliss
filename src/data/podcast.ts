@@ -1,12 +1,13 @@
 export type Episode = {
   slug: string;
-  number: number;
+  number: number | null;
   title: string;
   description: string;
   date: string;
   duration: string;
   thumbnail: string;
   videoUrl?: string;
+  videoId?: string;
 };
 
 export const episodes: Episode[] = [

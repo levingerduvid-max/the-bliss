@@ -20,7 +20,11 @@ export default async function AdminPodcastPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="font-display text-3xl text-white">The Bliss Podcast</h1>
-          <p className="mt-2 text-white/50">Upload and manage episodes.</p>
+          <p className="mt-2 text-white/50">
+            New YouTube uploads appear on the site automatically. Add an episode here only to
+            customize its title, description, or thumbnail, or to list one that isn&apos;t on
+            YouTube.
+          </p>
         </div>
         <Link
           href="/admin/podcast/new"
